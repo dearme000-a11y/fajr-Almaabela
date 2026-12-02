@@ -1,0 +1,3984 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فتيات وفتيان الفجر</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Tahoma,Arial,sans-serif;
+background:linear-gradient(145deg,#191032,#493780);
+color:white;
+min-height:100vh;
+line-height:1.8;
+}
+main{max-width:700px;margin:auto;padding:18px}
+header{text-align:center;padding:25px 0}
+h1{font-size:32px;margin:8px 0}
+h2{font-size:23px;margin-top:0}
+.moon{font-size:55px;color:#f6cc68}
+.gold{color:#f6cc68}
+.card{
+background:#faf7ff;
+color:#25183e;
+border-radius:25px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 20px #0002;
+}
+.choices{display:flex;gap:12px}
+.choice{
+flex:1;
+background:white;
+color:#35224e;
+border:2px solid #ded5ed;
+border-radius:20px;
+padding:20px 8px;
+}
+.choice.active{
+background:#e9defb;
+border-color:#8261b2;
+}
+.symbol{display:block;font-size:40px}
+input,select,button{font:inherit}
+input,select{
+width:100%;
+padding:12px;
+margin:6px 0 15px;
+border:1px solid #d4c9e4;
+border-radius:12px;
+background:white;
+}
+button{
+border:0;
+border-radius:12px;
+padding:12px;
+background:#695099;
+color:white;
+cursor:pointer;
+}
+.primary{width:100%;margin-top:10px}
+.step{
+display:flex;
+align-items:center;
+gap:15px;
+padding:15px 0;
+border-bottom:1px solid #e5deed;
+}
+.number{
+background:#f6c858;
+color:#35244d;
+border-radius:50%;
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+flex-shrink:0;
+font-weight:bold;
+}
+.days{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:6px;
+}
+.days button{
+background:#eee8f7;
+color:#38234f;
+padding:9px 0;
+}
+.days button.selected{
+outline:3px solid #8061b0;
+}
+.days button.done{
+background:#f6cc68;
+}
+.days button:disabled{opacity:.35}
+.prayer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:8px 0;
+border-bottom:1px solid #e8e0ef;
+}
+.prayer select{width:135px;margin:0}
+progress{
+width:100%;
+height:22px;
+accent-color:#8863b5;
+}
+#stars{
+color:#d5a52e;
+font-size:32px;
+text-align:center;
+}
+small{color:#776b85}
+header small{color:#e5d9f5}
+footer{text-align:center;font-size:14px}
+[hidden]{display:none!important}
+@media print{
+body{background:white;color:black}
+button,.days,#registration,#instructions{display:none}
+.card{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<main>
+
+<header>
+<div>مدرسة المعبيلة الشمالية</div>
+<div class="moon">☾ ✦</div>
+<h1>فتيات وفتيان الفجر</h1>
+<div class="gold">صلاتي نور حياتي</div>
+<div>إعداد معلمات التربية الإسلامية</div>
+<small>العام الدراسي ٢٠٢٦ / ٢٠٢٧</small>
+</header>
+
+<section class="card" id="registration">
+<h2>في أي مبادرة تسجّل؟</h2>
+
+<div class="choices">
+<button class="choice" id="boys"
+onclick="choose('فتيان الفجر',this)">
+<span class="symbol">🕌</span>
+<strong>فتيان الفجر</strong>
+</button>
+
+<button class="choice" id="girls"
+onclick="choose('فتيات الفجر',this)">
+<span class="symbol">☾</span>
+<strong>فتيات الفجر</strong>
+</button>
+</div>
+
+<form id="form">
+<h2 style="margin-top:25px">بيانات المشارك</h2>
+
+<label for="student">اسم الطالب / الطالبة</label>
+<input id="student" required maxlength="100"
+placeholder="اكتب الاسم الكامل">
+
+<label for="age">العمر</label>
+<input id="age" type="number" min="4" max="25"
+required placeholder="العمر بالسنوات">
+
+<label for="grade">الصف والشعبة</label>
+<input id="grade" required maxlength="40"
+placeholder="مثال: الرابع / ١">
+
+<button class="primary" type="submit">
+ابدأ رحلة الصلاة ✨
+</button>
+</form>
+</section>
+
+<section class="card" id="instructions">
+<h2>كيف تعمل المبادرة؟</h2>
+
+<div class="step">
+<div class="number">١</div>
+<div>
+<strong>سجّل مرة واحدة</strong>
+<div>أدخل اسمك وعمرك وصفك الدراسي.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٢</div>
+<div>
+<strong>تابع صلواتك كل يوم</strong>
+<div>بإشراف ولي الأمر، سجّل الصلوات الخمس.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٣</div>
+<div>
+<strong>واصل رحلة الإنجاز</strong>
+<div>من ديسمبر وحتى نهاية أبريل.</div>
+</div>
+</div>
+
+<div class="step">
+<div class="number">٤</div>
+<div>
+<strong>شارك إنجازك</strong>
+<div>أرسل تقريرك الشهري إلى معلمتك.</div>
+</div>
+</div>
+</section>
+
+<section class="card" id="tracker" hidden>
+
+<h2 id="welcome"></h2>
+<p id="studentInfo"></p>
+
+<button onclick="editProfile()">تعديل البيانات</button>
+
+<h2 style="margin-top:25px">تقويم متابعة الصلاة</h2>
+
+<label for="month">اختر الشهر</label>
+<select id="month" onchange="changeMonth()">
+<option value="0">ديسمبر ٢٠٢٦</option>
+<option value="1">يناير ٢٠٢٧</option>
+<option value="2">فبراير ٢٠٢٧</option>
+<option value="3">مارس ٢٠٢٧</option>
+<option value="4">أبريل ٢٠٢٧</option>
+</select>
+
+<div class="days" id="days"></div>
+
+<h3 id="date"></h3>
+<div id="prayers"></div>
+
+</section>
+
+<section class="card" id="results" hidden>
+
+<h2>🏆 إنجازي الشهري</h2>
+<p id="stats"></p>
+<progress id="progress" max="100" value="0"></progress>
+<div id="stars"></div>
+<p id="encouragement" style="text-align:center"></p>
+
+<button class="primary" onclick="shareReport()">
+مشاركة التقرير عبر الواتساب
+</button>
+
+<button class="primary" onclick="window.print()">
+طباعة التقرير
+</button>
+
+<p><small>
+تُحفظ البيانات في متصفح هذا الجهاز فقط،
+ولا تُرسل تلقائيًا إلى المدرسة.
+</small></p>
+
+</section>
+
+<footer>
+بالصلاة نرتقي وبالمداومة نتميز
+<br>
+مدرسة المعبيلة الشمالية
+</footer>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const months=[
+['ديسمبر',2026,11],
+['يناير',2027,0],
+['فبراير',2027,1],
+['مارس',2027,2],
+['أبريل',2027,3]
+];
+
+const prayerNames=[
+'🌅 الفجر',
+'☀️ الظهر',
+'🌤️ العصر',
+'🌇 المغرب',
+'🌙 العشاء'
+];
+
+let data={profile:null,records:{}};
+let kind='';
+let selectedDay=1;
+
+try{
+const saved=localStorage.getItem('fajr-almaabela');
+if(saved)data=JSON.parse(saved);
+}catch(e){}
+
+function ar(n){
+return Number(n).toLocaleString('ar-OM-u-nu-arab');
+}
+
+function save(){
+try{
+localStorage.setItem(
+'fajr-almaabela',
+JSON.stringify(data)
+);
+}catch(e){
+alert('تعذر حفظ البيانات في المتصفح');
+}
+}
+
+function choose(value,button){
+kind=value;
+document.querySelectorAll('.choice').forEach(b=>{
+b.classList.remove('active');
+});
+button.classList.add('active');
+}
+
+$('form').onsubmit=function(e){
+e.preventDefault();
+
+if(!kind){
+alert('يرجى اختيار فتيات الفجر أو فتيان الفجر');
+return;
+}
+
+data.profile={
+name:$('student').value.trim(),
+age:$('age').value,
+grade:$('grade').value.trim(),
+kind:kind
+};
+
+if(!data.profile.name||!data.profile.grade){
+alert('يرجى إكمال البيانات');
+return;
+}
+
+save();
+start();
+};
+
+function start(){
+$('registration').hidden=true;
+$('instructions').hidden=true;
+$('tracker').hidden=false;
+$('results').hidden=false;
+
+$('welcome').textContent='مرحبًا '+data.profile.name;
+$('studentInfo').textContent=
+data.profile.kind+' | الصف: '+data.profile.grade;
+
+const today=new Date();
+const index=months.findIndex(m=>
+m[1]===today.getFullYear()&&
+m[2]===today.getMonth()
+);
+
+if(index>=0){
+$('month').value=index;
+selectedDay=today.getDate();
+}
+render();
+}
+
+function editProfile(){
+$('registration').hidden=false;
+$('student').value=data.profile.name;
+$('age').value=data.profile.age;
+$('grade').value=data.profile.grade;
+
+choose(data.profile.kind,
+$(data.profile.kind==='فتيان الفجر'?'boys':'girls'));
+
+window.scrollTo(0,0);
+}
+
+function currentMonth(){
+return months[Number($('month').value)];
+}
+
+function numberOfDays(){
+const m=currentMonth();
+return new Date(m[1],m[2]+1,0).getDate();
+}
+
+function key(day){
+const m=currentMonth();
+return m[1]+'-'+(m[2]+1)+'-'+day;
+}
+
+function isFuture(day){
+const m=currentMonth();
+const date=new Date(m[1],m[2],day);
+const today=new Date();
+today.setHours(0,0,0,0);
+return date>today;
+}
+
+function changeMonth(){
+selectedDay=1;
+render();
+}
+
+function render(){
+const m=currentMonth();
+const count=numberOfDays();
+
+selectedDay=Math.min(selectedDay,count);
+
+$('days').replaceChildren();
+
+for(let d=1;d<=count;d++){
+const button=document.createElement('button');
+button.textContent=ar(d);
+button.disabled=isFuture(d);
+
+const record=data.records[key(d)];
+
+if(record&&record.every(
+x=>x==='صلى'||x==='عذر'
+)){
+button.classList.add('done');
+}
+
+if(d===selectedDay){
+button.classList.add('selected');
+}
+
+button.onclick=function(){
+selectedDay=d;
+render();
+};
+
+$('days').appendChild(button);
+}
+
+$('date').textContent=
+'متابعة يوم '+ar(selectedDay)+' '+m[0];
+
+$('prayers').replaceChildren();
+
+prayerNames.forEach((name,i)=>{
+
+const row=document.createElement('div');
+row.className='prayer';
+
+const label=document.createElement('label');
+label.textContent=name;
+label.htmlFor='prayer-'+i;
+
+const select=document.createElement('select');
+select.id='prayer-'+i;
+
+[
+['لم يسجل','لم يسجل'],
+['صلى','✓ أدى الصلاة'],
+['فاتته','فاتته الصلاة'],
+['عذر','عذر شرعي']
+].forEach(option=>{
+select.add(new Option(option[1],option[0]));
+});
+
+select.value=
+data.records[key(selectedDay)]?.[i]||'لم يسجل';
+
+select.disabled=isFuture(selectedDay);
+
+select.onchange=function(){
+
+const record=data.records[key(selectedDay)]
+||Array(5).fill('لم يسجل');
+
+record[i]=select.value;
+data.records[key(selectedDay)]=record;
+
+save();
+render();
+};
+
+row.appendChild(label);
+row.appendChild(select);
+$('prayers').appendChild(row);
+
+});
+
+calculate();
+}
+
+function calculate(){
+
+let performed=0;
+let fajr=0;
+let excused=0;
+let total=0;
+
+for(let d=1;d<=numberOfDays();d++){
+
+if(isFuture(d))continue;
+
+total+=5;
+const record=data.records[key(d)]||[];
+
+performed+=record.filter(x=>x==='صلى').length;
+excused+=record.filter(x=>x==='عذر').length;
+
+if(record[0]==='صلى')fajr++;
+
+}
+
+const eligible=total-excused;
+
+const percent=eligible>0
+?Math.round(performed/eligible*100):0;
+
+$('stats').textContent=
+'الصلوات المؤداة: '+ar(performed)+
+' | صلاة الفجر: '+ar(fajr)+
+' | بعذر: '+ar(excused)+
+' | الإنجاز: '+ar(percent)+'٪';
+
+$('progress').value=percent;
+
+const stars=Math.floor(percent/20);
+
+$('stars').textContent=
+'★'.repeat(stars)+'☆'.repeat(5-stars);
+
+$('encouragement').textContent=
+percent===100?'ما شاء الله، إنجاز رائع!':
+percent>=60?'أحسنت، واصل المحافظة على صلاتك!':
+'كل صلاة خطوة نحو الخير، استمر!';
+
+}
+
+function shareReport(){
+
+const m=currentMonth();
+
+const message=[
+'🌙 مبادرة فتيات وفتيان الفجر',
+'مدرسة المعبيلة الشمالية',
+'إعداد معلمات التربية الإسلامية',
+'',
+'اسم الطالب: '+data.profile.name,
+'العمر: '+data.profile.age,
+'الصف: '+data.profile.grade,
+'الشهر: '+m[0]+' '+m[1],
+'',
+$('stats').textContent,
+$('stars').textContent,
+'',
+'صلاتي نور حياتي'
+].join('\n');
+
+window.open(
+'https://wa.me/?text='+encodeURIComponent(message),
+'_blank',
+'noopener'
+);
+
+}
+
+if(data.profile)start();
+
+</script>
+</body>
+</html>
